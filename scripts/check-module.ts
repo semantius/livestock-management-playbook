@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Livestock Management";
 const MODULE_SLUG = "livestock-management";
-const KEY_ENTITIES: string[] = ["Animal Group","Medicine","Treatment","Health Condition","Death Record","Animal Movement","Location","Pasture or Pen","Animal","Breed","Weight Record","Livestock Sale","Livestock Sale Line","Company","Birth","Feed","Feeding Record","Breeding Event","Livestock Purchase","Animal Identifier","Pregnancy Check","Group Membership","Ration","Ration Ingredient","Treatment Protocol","Treatment Protocol Step","Livestock Cost","Weaning Record","Head Count","Feed Delivery"];
+const KEY_ENTITIES: string[] = ["Animals","Breeds","Animal Groups","Medications","Treatments","Health Conditions","Livestock Sales","Customers","Deaths","Animal Movements","Locations","Pens and Pastures","Weights","Livestock Purchases","Vendors","Births","Breedings","Feedings","Feeds","Pregnancy Checks","Treatment Protocols","Protocol Steps","Animal IDs","Feed Deliveries","Rations","Ration Ingredients","Livestock Costs","Medication Lots","Weanings","Procedures","Health Certificates","Veterinarians","Head Counts"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

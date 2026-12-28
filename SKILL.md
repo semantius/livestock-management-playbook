@@ -3,13 +3,13 @@ name: livestock-management-playbook
 description: >-
   Build a free Livestock Management module on Semantius. Use for requests to
   build a Livestock Management, herd management, cattle records or ranch
-  management system, in any wording. Typical entities: Animal Group, Medicine,
-  Treatment, Health Condition, Death Record, Animal Movement, Location,
-  Pasture or Pen, Animal, Breed, Weight Record, Livestock Sale, Livestock Sale
-  Line, Company, Birth, Feed, Feeding Record, Breeding Event, Livestock
-  Purchase, Animal Identifier. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  management system, in any wording. Typical entities: Animals, Breeds, Animal
+  Groups, Medications, Treatments, Health Conditions, Livestock Sales,
+  Customers, Deaths, Animal Movements, Locations, Pens and Pastures, Weights,
+  Livestock Purchases, Vendors, Births, Breedings, Feedings, Feeds, Pregnancy
+  Checks, Treatment Protocols, Protocol Steps, Animal IDs. Agent-first system
+  of record: entities, relationships, roles, permissions, rules and business
+  logic, from a data model driven by metadata.
 ---
 
 # Livestock Management Playbook
@@ -29,41 +29,40 @@ against the user's instance.
 
 **Core:**
 
-- Herds and groups. Entities: Animal Group. Enums: Species.
-- Treatments and vaccinations. Entities: Medicine, Treatment, Health
-  Condition.
-- Deaths and disposal. Entities: Death Record. Enums: Cause of Death,
-  Disposal Method.
-- Pens, pastures and animal moves. Entities: Animal Movement, Location,
-  Animal Group, Pasture or Pen.
+- Animal records. Entities: Animals, Breeds. Enums: Animal Class, Species.
+- Animal groups. Entities: Animal Groups.
+- Treatments. Entities: Medications, Treatments, Health Conditions. Enums:
+  Administration Route.
+- Livestock sales. Entities: Livestock Sales, Customers. Enums: Cull Reason.
+- Deaths. Entities: Deaths. Enums: Cause of Death.
+- Animal movements. Entities: Animal Movements, Animal Groups, Locations,
+  Pens and Pastures.
+- Weights. Entities: Weights. Enums: Weighing Type.
 
 **Common:**
 
-- Animal records. Entities: Animal, Breed. Enums: Animal Class, Species.
-- Weights and growth. Entities: Weight Record.
-- Livestock sales. Entities: Livestock Sale, Livestock Sale Line, Company.
-- Births. Entities: Birth, Animal.
-- Feeding records. Entities: Feed, Feeding Record, Animal Group.
-- Breeding records. Entities: Breeding Event, Animal.
-- Livestock purchases. Entities: Livestock Purchase, Company.
-- Tags and official IDs. Entities: Animal Identifier, Animal. Enums:
-  Identifier Type.
+- Livestock purchases. Entities: Livestock Purchases, Vendors.
+- Births. Entities: Births. Enums: Birthing Ease.
+- Breedings. Entities: Breedings. Enums: Breeding Method.
+- Feedings. Entities: Feedings, Animal Groups, Feeds.
+- Pregnancy checks. Entities: Pregnancy Checks, Breedings.
+- Treatment protocols. Entities: Treatment Protocols, Health Conditions,
+  Medications, Protocol Steps. Enums: Administration Route.
+- Animal ID history. Entities: Animal IDs. Enums: ID Type.
 
 **Also available:**
 
-- Pregnancy checks. Entities: Pregnancy Check, Animal, Breeding Event.
-- Group membership history. Entities: Group Membership, Animal, Animal
-  Group.
-- Rations. Entities: Ration, Ration Ingredient, Animal Group, Feed. Enums:
-  Animal Class.
-- Treatment protocols. Entities: Treatment Protocol, Treatment Protocol
-  Step, Health Condition, Medicine, Treatment.
-- Livestock costs. Entities: Livestock Cost, Animal Group. Enums: Livestock
-  Cost Category.
-- Weaning. Entities: Weaning Record, Animal.
-- Head counts. Entities: Head Count, Animal Group.
-- Feed stock. Entities: Feed Delivery, Company, Feed, Feeding Record,
-  Location.
+- Feed inventory. Entities: Feed Deliveries, Feedings, Feeds, Locations,
+  Vendors.
+- Rations. Entities: Rations, Animal Groups, Feeds, Ration Ingredients.
+- Livestock costs. Entities: Livestock Costs, Animal Groups. Enums: Cost
+  Category.
+- Medication inventory. Entities: Medication Lots, Medications, Treatments,
+  Vendors.
+- Weanings. Entities: Weanings.
+- Animal procedures. Entities: Procedures. Enums: Procedure Type.
+- Health certificates. Entities: Health Certificates, Veterinarians.
+- Head counts. Entities: Head Counts, Animal Groups, Pens and Pastures.
 
 **On request:**
 
@@ -72,64 +71,80 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Headcounts for untagged groups. Entities: Animal Group, Headcount
-  Change.
-- Castration and other procedures. Entities: Animal Procedure.
-- Handling sessions. Entities: Animal Group, Handling Session, Medicine,
-  Treatment, Weight Record.
-- Illness cases. Entities: Health Case, Health Condition, Medicine,
-  Treatment.
-- Medicine stock. Entities: Company, Medicine, Medicine Batch, Treatment.
-- Livestock shipments. Entities: Company, Livestock Shipment, Location.
-- Daily livestock checks. Entities: Livestock Check, Pasture or Pen.
-- Health certificates and permits. Entities: Location, Movement Document,
-  Veterinarian.
-- Heat detection. Entities: Heat Observation.
-- Lab tests. Entities: Lab Test, Veterinarian.
-- Body condition and other scores. Entities: Animal Score.
-- Bunk readings. Entities: Bunk Reading, Pasture or Pen.
-- Feed stock counts. Entities: Feed, Feed Delivery, Feed Stock Count,
-  Feeding Record, Location.
-- Carcass results. Entities: Carcass Result, Company, Livestock Sale.
-- Lactation tracking. Entities: Lactation, Milk Record.
-- Milk production. Entities: Milk Record.
-- Performance targets. Entities: Performance Target.
-- Prescriptions and feed directives. Entities: Medicine, Treatment,
-  Veterinarian, Veterinary Prescription.
-- Purchase lines. Entities: Company, Livestock Purchase, Livestock
-  Purchase Line.
-- Animal care audits. Entities: Animal Care Audit, Audit Finding,
-  Location.
-- Quality and marketing programs. Entities: Livestock Program, Program
-  Enrollment.
-- Genetic evaluations. Entities: Animal, Genetic Evaluation.
-- Semen and embryo stock. Entities: Breeding Event, Semen and Embryo Lot.
-- Animal ownership shares. Entities: Company, Ownership Share.
-- Breeding seasons. Entities: Animal Group, Breeding Event, Breeding
-  Season.
-- Feed bins. Entities: Feed, Feed Delivery, Feed Storage, Feeding Record,
-  Location.
-- Feed budgets. Entities: Animal Group, Feed, Feed Budget, Feeding Record.
-- Feed orders. Entities: Company, Feed, Feed Delivery, Feed Order,
-  Location.
-- Medicine stock corrections. Entities: Medicine, Medicine Batch, Medicine
-  Stock Change.
-- Quarantine. Entities: Pasture or Pen, Quarantine.
-- Veterinary visits. Entities: Veterinarian, Veterinary Visit.
-- Billing for custom feeding. Entities: Company, Feeding Invoice, Feeding
-  Invoice Line, Livestock Cost, Ownership Share.
-- Breeding soundness exams. Entities: Breeding Soundness Exam.
-- Grazing plans. Entities: Animal Group, Grazing Plan, Pasture or Pen.
-- Livestock sale contracts. Entities: Company, Livestock Sale, Livestock
-  Sale Contract.
-- Fostering. Entities: Fostering Record.
-- Pasture checks. Entities: Pasture Assessment, Pasture or Pen.
-- Breed registrations. Entities: Animal, Breed, Breed Registration.
-- Visitor log. Entities: Farm Visit, Location.
-- Rainfall records. Entities: Location, Rainfall Record.
-- Water point checks. Entities: Water Level Reading, Water Point.
-- Wool, egg and other yields. Entities: Yield Record.
-- Embryo flushes. Entities: Embryo Flush.
+- Livestock shipments. Entities: Livestock Shipments, Locations, Vendors.
+- Lab tests. Entities: Lab Tests.
+- Veterinary prescriptions. Entities: Medications, Prescriptions,
+  Veterinarians.
+- Veterinary feed directives. Entities: Animal Groups, Feeds, Medications,
+  Veterinarians, Veterinary Feed Directives.
+- Breeding groups. Entities: Breeding Groups.
+- Animal care audits. Entities: Animal Care Audits, Audit Findings,
+  Locations.
+- Body condition scores. Entities: Body Condition Scores.
+- Grazing. Entities: Animal Groups, Grazing Periods, Pens and Pastures.
+- Health checks. Entities: Health Checks.
+- Veterinary visits. Entities: Veterinarians, Veterinary Visits.
+- Breeding soundness exams. Entities: Breeding Soundness Exams.
+- Herd health plans. Entities: Animal Groups, Herd Health Plan Items, Herd
+  Health Plans, Medications.
+- Grazing plans. Entities: Animal Groups, Grazing Plans, Pens and
+  Pastures, Planned Grazing Periods.
+- Heat observations. Entities: Heat Observations.
+- Animal ownership. Entities: Animal Owners, Ownership Shares.
+- Milk records. Entities: Milk Records.
+- Semen and embryo inventory. Entities: Semen and Embryo Lots.
+- Herd checks. Entities: Herd Checks, Pens and Pastures.
+- Processing sessions. Entities: Processing Sessions.
+- Quarantines. Entities: Pens and Pastures, Quarantines.
+- Animal care training. Entities: Animal Care Trainings, Employees.
+- Certification programs. Entities: Certification Programs, Program
+  Enrollments.
+- Grazing leases. Entities: Grazing Leases, Pens and Pastures, Vendors.
+- Group memberships. Entities: Animal Groups, Group Memberships.
+- Illness cases. Entities: Health Conditions, Illness Cases, Medications,
+  Treatments.
+- Pasture maintenance. Entities: Pasture Maintenance, Pens and Pastures.
+- Pregnancy losses. Entities: Pregnancy Losses.
+- Rainfall records. Entities: Locations, Rainfall Records.
+- Carcass results. Entities: Carcass Results, Livestock Sales.
+- Forage measurements. Entities: Forage Measurements, Pens and Pastures.
+- Genetic evaluations. Entities: Genetic Evaluations, Genetic Traits.
+- Sales contracts. Entities: Customers, Sales Contracts.
+- Brand inspections. Entities: Brand Inspections.
+- Bunk readings. Entities: Animal Groups, Bunk Readings, Pens and
+  Pastures.
+- Water checks. Entities: Water Checks, Water Sources.
+- Affidavits. Entities: Affidavits.
+- Biosecurity plans. Entities: Biosecurity Plans, Locations.
+- Breeding protocols. Entities: Breeding Protocol Enrollments, Breeding
+  Protocol Steps, Breeding Protocols, Medications.
+- Caretaker assignments. Entities: Animal Groups, Caretaker Assignments,
+  Employees, Pens and Pastures.
+- Feed loads. Entities: Feed Loads, Feedings, Pens and Pastures, Rations.
+- Feed tests. Entities: Feed Tests, Feeds.
+- Lactations. Entities: Lactations.
+- Performance targets. Entities: Locations, Performance Targets.
+- Placement plans. Entities: Animal Groups, Pens and Pastures, Placement
+  Plans.
+- Visitor log. Entities: Locations, Visitor Log Entries.
+- Breed registrations. Entities: Breed Associations, Breed Registrations.
+- Custom feeding charges. Entities: Animal Groups, Animal Owners, Feeding
+  Charges.
+- Milk pickups. Entities: Customers, Milk Pickups.
+- Feed budgets. Entities: Animal Groups, Feed Budgets, Feedings, Feeds.
+- Fosterings. Entities: Fosterings.
+- Locomotion scores. Entities: Locomotion Scores.
+- Shearings. Entities: Shearings.
+- Embryo flushes. Entities: Embryo Flushes.
+- Embryo transfers. Entities: Embryo Flushes, Embryo Transfers.
+- Show results. Entities: Show Results.
+- Feed storage units. Entities: Feed Storage Units, Feeds, Locations.
+- Milk tanks. Entities: Locations, Milk Tanks.
+- Protocol assignments. Entities: Animal Groups, Medications, Protocol
+  Assignments, Protocol Steps, Treatment Protocols.
+- Purchase lots. Entities: Livestock Purchases, Purchase Lots, Vendors.
+- Sale lots. Entities: Customers, Livestock Sales, Sale Lots.
+- Storage tanks. Entities: Semen and Embryo Lots, Storage Tanks.
 
 **Related domains:**
 
@@ -138,31 +153,77 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Accounting (Company, Location)
-- Crop Management (Company, Location)
-- Equipment Maintenance (Company, Location)
-- Manure and Nutrient Management (Location)
-- Meat Processing
-- Veterinary Practice Management
-- Farm Product Sales
-- Commodity Risk Management
-- Human Resources (Location)
+- Accounting (Customers, Employees, Locations, Vendors)
+- Crop production (Customers, Employees, Locations, Vendors)
+- Veterinary practice management
+- Meat processing (Customers)
+- Human resources (Employees, Locations)
+- Equipment maintenance (Employees, Locations, Vendors)
+- Nutrient management
+- Direct farm sales
 
 Similar products: AgriWebb, CattleMax, Farmbrite, Performance Beef,
-DairyComp, Herdwatch, MetaFarms, PigCHAMP, Breedr.
+DairyComp, BoviSync, Breedr, Herdwatch, MetaFarms, PigCHAMP, Ranchr.
 
 **Notes (modeling facts the build applies):**
 
-- Location is the site: each Pasture or Pen belongs to one Location, and an
-  Animal Movement names the Location and the Pasture or Pen it goes from and
-  to.
-- Animal Identifier records whether an official tag can be read
-  electronically, and the place and reason when it is replaced (animal
-  disease traceability).
-- Treatment records an extra-label use and who ordered it (extra-label drug
-  use rule).
-- Feed Delivery keeps the invoice and the label of feed that contains animal
-  protein (ruminant feed ban).
+- Pens and Pastures holds every pen, barn and pasture with its size,
+  capacity and location.
+- A treatment records use outside the label and the veterinarian who ordered
+  it (extra-label drug rule).
+- An animal ID records why an official tag was replaced or a second one
+  added (animal disease traceability rule).
+- A livestock sale of cattle records the beef checkoff collected (beef
+  checkoff law).
+- A feed delivery keeps the invoice and label of feed that contains animal
+  protein (ruminant feed rule).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Tag reader and scale capture (Animal IDs, Animals, Weights): Read
+  electronic ear tags and scale weights at the chute straight into the
+  animal's entry.
+- Offline field entry (Animal Movements, Animals, Treatments): Record work
+  on a phone or tablet without signal and send it when a connection returns.
+- Milking system exchange (Milk Records): Take milk weights per cow from
+  the milking parlor system.
+- Milk plant data import (Milk Pickups): Take volume and quality of each
+  milk load from the milk buyer.
+- Pasture mapping (Pens and Pastures): Draw pastures and pens on a
+  satellite map and calculate their acres.
+- Accounting sync (Livestock Costs, Livestock Purchases, Livestock Sales):
+  Send sales, purchases and costs to the accounting system.
+- Feed mixer exchange (Feedings, Rations): Send rations to the mixer or
+  feed truck scale and take back the amounts fed.
+- Genomic test import (Genetic Evaluations): Take genetic values from a
+  genomic testing lab.
+- Animal sensor data (Animals, Health Checks, Heat Observations): Take
+  heat and health signals from collars or ear tag sensors.
+- Breed association exchange (Breed Registrations, Genetic Evaluations):
+  Send registrations and performance data to a breed association and take
+  back registration numbers and genetic values.
+- Feed mill delivery import (Feed Deliveries, Feeds): Take feed deliveries
+  with diet and cost from the feed mill's system.
+- Market price import (Animals, Livestock Sales): Bring in market prices
+  to value the animals.
+- Satellite pasture cover (Forage Measurements, Pens and Pastures): Take
+  forage estimates per pasture from a satellite service.
+- Weather data import (Rainfall Records): Bring in rainfall for each site
+  from a weather service.
+- Water sensor readings (Water Checks): Take water levels from sensors on
+  tanks and troughs.
+- Packer data import (Carcass Results): Take carcass weights and grades
+  from the packer's data file.
+- Medicine cabinet sync (Medication Lots): Take the stock and use of
+  medication from an automated medicine cabinet.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -236,18 +297,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Headcounts for untagged groups, Castration and other procedures, Handling
-   sessions, Illness cases, Medicine stock and 38 more. Just ask if you want
-   to see the full list." This is information, not a question.
+   Livestock shipments, Lab tests, Veterinary prescriptions, Veterinary feed
+   directives, Breeding groups and 56 more. Just ask if you want to see the
+   full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Animal records, Weights and
-   growth, Livestock sales, Births, Feeding records, Breeding records,
-   Livestock purchases, Tags and official IDs), and apply any feature
-   choices already named in the request. Also available features (Pregnancy
-   checks, Group membership history, Rations, Treatment protocols, Livestock
-   costs, Weaning, Head counts, Feed stock) are included only when the
-   request or questionnaire chooses them.
+   core features and the common features (Livestock purchases, Births,
+   Breedings, Feedings, Pregnancy checks, Treatment protocols, Animal ID
+   history), and apply any feature choices already named in the request.
+   Also available features (Feed inventory, Rations, Livestock costs,
+   Medication inventory, Weanings, Animal procedures, Health certificates,
+   Head counts) are included only when the request or questionnaire chooses
+   them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -282,3 +343,21 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `livestock-management-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

@@ -1,11 +1,11 @@
 # Livestock Management Playbook
 
 Free Livestock Management playbook skill: give it to Meta Muse, Grok Bot or
-Claude Code and your agent builds it for you: Animal Group, Medicine,
-Treatment, Health Condition, and more.
+Claude Code and your agent builds it for you: Animals, Breeds, Animal
+Groups, Medications, and more.
 
 Run your herd and your pastures from one place: animals, mobs, movements,
-weights, breeding, treatments, and grazing plans. Your agent builds it as a
+weights, breeding, treatments, and feedings. Your agent builds it as a
 module on
 [Semantius](https://www.semantius.com), the agent-first operational
 data platform (free tier, or self-host it and keep your data). No
@@ -14,20 +14,20 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working Livestock Management module. The common setup includes Herds and
-groups, Treatments and vaccinations, Deaths and disposal, Pens, pastures and
-animal moves, Animal records, Weights and growth, Livestock sales, Births,
-Feeding records, Breeding records, Livestock purchases, Tags and official
-IDs.
+A working Livestock Management module. The common setup includes Animal
+records, Animal groups, Treatments, Livestock sales, Deaths, Animal
+movements, Weights, Livestock purchases, Births, Breedings, Feedings,
+Pregnancy checks, Treatment protocols, Animal ID history.
 
-Common setup entities: Animal Group, Medicine, Treatment, Health Condition,
-Death Record, Animal Movement, Location, Pasture or Pen, Animal, Breed,
-Weight Record, Livestock Sale, Livestock Sale Line, Company, Birth, Feed,
-Feeding Record, Breeding Event, Livestock Purchase, Animal Identifier.
+Common setup entities: Animals, Breeds, Animal Groups, Medications,
+Treatments, Health Conditions, Livestock Sales, Customers, Deaths, Animal
+Movements, Locations, Pens and Pastures, Weights, Livestock Purchases,
+Vendors, Births, Breedings, Feedings, Feeds, Pregnancy Checks, Treatment
+Protocols, Protocol Steps, Animal IDs.
 
-Also available in the questionnaire: Pregnancy checks, Group membership
-history, Rations, Treatment protocols, Livestock costs, Weaning, Head
-counts, Feed stock.
+Also available in the questionnaire: Feed inventory, Rations, Livestock
+costs, Medication inventory, Weanings, Animal procedures, Health
+certificates, Head counts.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
